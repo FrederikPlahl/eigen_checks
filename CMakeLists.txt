@@ -22,58 +22,120 @@
 # ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-cmake_minimum_required(VERSION 2.8.3)
+
+cmake_minimum_required(VERSION 3.5)
 project(eigen_checks)
 
-find_package(catkin_simple REQUIRED)
-catkin_simple()
+# Enable C++14
+set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_definitions(--std=c++0x -Wall -Wextra -pedantic)
+# Find required dependencies
+find_package(ament_cmake REQUIRED)
+find_package(Eigen3 REQUIRED)
+find_package(gflags REQUIRED)
+find_package(glog REQUIRED)
+find_package(ament_cmake_gtest REQUIRED)
+find_package(Threads REQUIRED)  
 
-cs_add_library(${PROJECT_NAME} src/eigen-checks.cc)
+# Add library
+add_library(${PROJECT_NAME} src/eigen-checks.cc)
 
-find_package (Threads)
-catkin_add_gtest(test_gtest_near
-	test/test_gtest-near.cc)
-target_link_libraries(test_gtest_near ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+# Add tests
+if(BUILD_TESTING)
+  find_package(Threads REQUIRED)
 
-catkin_add_gtest(test_gtest_equal
-  test/test_gtest-equal.cc)
-target_link_libraries(test_gtest_equal ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_gtest_near test/test_gtest-near.cc)
+  if(TARGET test_gtest_near)
+    target_link_libraries(test_gtest_near ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_gtest_near PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_gtest_zero
-  test/test_gtest-zero.cc)
-target_link_libraries(test_gtest_zero ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_gtest_equal test/test_gtest-equal.cc)
+  if(TARGET test_gtest_equal)
+    target_link_libraries(test_gtest_equal ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_gtest_equal PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_gtest_equal_double
-  test/test_gtest-equal-double.cc)
-target_link_libraries(test_gtest_equal_double ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_gtest_zero test/test_gtest-zero.cc)
+  if(TARGET test_gtest_zero)
+    target_link_libraries(test_gtest_zero ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_gtest_zero PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_glog_near
-  test/test_glog-near.cc)
-target_link_libraries(test_glog_near ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_gtest_equal_double test/test_gtest-equal-double.cc)
+  if(TARGET test_gtest_equal_double)
+    target_link_libraries(test_gtest_equal_double ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_gtest_equal_double PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_glog_equal
-  test/test_glog-equal.cc)
-target_link_libraries(test_glog_equal ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_gtest_zero_sized_types test/test_gtest-zero-sized-types.cc)
+  if(TARGET test_gtest_zero_sized_types)
+    target_link_libraries(test_gtest_zero_sized_types ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_gtest_zero_sized_types PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_glog_zero
-  test/test_glog-zero.cc)
-target_link_libraries(test_glog_zero ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_glog_near test/test_glog-near.cc)
+  if(TARGET test_glog_near)
+    target_link_libraries(test_glog_near ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_glog_near PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_glog_equal_double
-  test/test_glog-equal-double.cc)
-target_link_libraries(test_glog_equal_double ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_glog_equal test/test_glog-equal.cc)
+  if(TARGET test_glog_equal)
+    target_link_libraries(test_glog_equal ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_glog_equal PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_glog-zero-sized-types
-  test/test_glog-zero-sized-types.cc)
-target_link_libraries(test_glog-zero-sized-types ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_glog_zero test/test_glog-zero.cc)
+  if(TARGET test_glog_zero)
+    target_link_libraries(test_glog_zero ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_glog_zero PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-catkin_add_gtest(test_gtest-zero-sized-types
-  test/test_gtest-zero-sized-types.cc)
-target_link_libraries(test_gtest-zero-sized-types ${PROJECT_NAME} ${CMAKE_THREAD_LIBS_INIT})
+  ament_add_gtest(test_glog_equal_double test/test_glog-equal-double.cc)
+  if(TARGET test_glog_equal_double)
+    target_link_libraries(test_glog_equal_double ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_glog_equal_double PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-cs_install()
+  ament_add_gtest(test_glog_zero_sized_types test/test_glog-zero-sized-types.cc)
+  if(TARGET test_glog_zero_sized_types)
+    target_link_libraries(test_glog_zero_sized_types ${PROJECT_NAME} glog gflags Threads::Threads)
+    target_include_directories(test_glog_zero_sized_types PUBLIC include ${EIGEN3_INCLUDE_DIRS})
+  endif()
 
-cs_export(INCLUDE_DIRS include
-          CFG_EXTRAS eigen_checks-extras.cmake)
+  ament_target_dependencies(test_gtest_near ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_gtest_equal ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_gtest_zero ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_gtest_equal_double ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_glog_near ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_glog_equal ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_glog_zero ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_glog_equal_double ament_cmake_gtest glog gflags)
+  ament_target_dependencies(test_glog_zero_sized_types ament_cmake_gtest glog gflags)
+
+endif()
+
+# Install targets
+install(
+  TARGETS ${PROJECT_NAME}
+  EXPORT export_${PROJECT_NAME}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+ament_export_libraries(${PROJECT_NAME})
+
+install(EXPORT export_${PROJECT_NAME}
+  NAMESPACE ${PROJECT_NAME}::
+  DESTINATION share/${PROJECT_NAME}/cmake
+)
+
+# Install include directory
+install(DIRECTORY include/
+  DESTINATION include)
+# Export configuration
+ament_export_include_directories(include)
+
+ament_package()

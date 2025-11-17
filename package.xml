@@ -1,4 +1,5 @@
-<package>
+<?xml version="1.0"?>
+<package format="2">
   <name>eigen_checks</name>
   <version>0.0.1</version>
   <description>Glog and Gtest check, assert, expect macros for eigen types.</description>
@@ -11,10 +12,11 @@
 
   <author>Simon Lynen</author>
 
-  <buildtool_depend>catkin</buildtool_depend>
-  <buildtool_depend>catkin_simple</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <build_depend>eigen_catkin</build_depend>
-  <build_depend>gflags_catkin</build_depend>
-  <build_depend>glog_catkin</build_depend>
+  <depend>eigen3</depend>
+  <depend>gflags</depend>
+  <depend>glog</depend>
+
+  <test_depend>ament_cmake_gtest</test_depend>
 </package>
